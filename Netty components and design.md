@@ -28,7 +28,7 @@ The `EventLoop` defines Netty’s core abstraction for handling events that occu
 * A `Channel` is registered for its lifetime with a single `EventLoop`.
 * A single `EventLoop` may be assigned to one or more `Channels`.
  
-![Figure 3.1 Channels, EventLoops, and EventLoopGroups](/images/00011/01.png "Figure 3.1 Channels, EventLoops, and EventLoopGroups")
+![Figure 3.1 Channels, EventLoops, and EventLoopGroups](https://github.com/mindawei/netty-in-action/wiki/images/00011/01.png "Figure 3.1 Channels, EventLoops, and EventLoopGroups")
 
 Note that this design, in which the I/O for a given `Channel` is executed by the same `Thread`, virtually eliminates the need for synchronization.
 
@@ -54,11 +54,11 @@ A `ChannelPipeline` provides a container for a chain of `ChannelHandlers` and de
 
 Figure 3.2 shows the derivation of `ChannelInboundHandler` and `ChannelOutboundHandler` from `ChannelHandler`.
 
-![Figure 3.2 ChannelHandler class hierarchy](/images/00011/02.png "Figure 3.2 ChannelHandler class hierarchy")
+![Figure 3.2 ChannelHandler class hierarchy](https://github.com/mindawei/netty-in-action/wiki/images/00011/02.png "Figure 3.2 ChannelHandler class hierarchy")
 
 Figure 3.3 illustrates the distinction between inbound and outbound data flow in a Netty application.
 
-![Figure 3.3 ChannelPipeline with inbound and outbound ChannelHandlers](/images/00011/03.png "Figure 3.3 ChannelPipeline with inbound and outbound ChannelHandlers")
+![Figure 3.3 ChannelPipeline with inbound and outbound ChannelHandlers](https://github.com/mindawei/netty-in-action/wiki/images/00011/03.png "Figure 3.3 ChannelPipeline with inbound and outbound ChannelHandlers")
 
 >__More on inbound and outbound handlers__
 An event can be forwarded to the next handler in the current chain by using the `ChannelHandlerContext` that’s supplied as an argument to each method. Because you’ll sometimes ignore uninteresting events, Netty provides the abstract base classes `ChannelInboundHandlerAdapter` and `ChannelOutboundHandlerAdapter`. Each provides method implementations that simply pass the event to the next handler by calling the corresponding method on the `ChannelHandlerContext`. You can then extend the class by overriding the methods that interest you.
@@ -113,6 +113,6 @@ Bootstrapping a client requires only a single `EventLoopGroup`, but a `ServerBoo
 
 A server needs two distinct sets of `Channels`. The first set will contain a single `ServerChannel` representing the server’s own listening socket, bound to a local port. The second set will contain all of the `Channels` that have been created to handle incoming client connections — one for each connection the server has accepted. Figure 3.4 illustrates this model, and shows why two distinct `EventLoopGroups` are required.
 
-![Figure 3.4 Server with two EventLoopGroups](/images/00011/04.png "Figure 3.4 Server with two EventLoopGroups")
+![Figure 3.4 Server with two EventLoopGroups](https://github.com/mindawei/netty-in-action/wiki/images/00011/04.png "Figure 3.4 Server with two EventLoopGroups")
 
 The `EventLoopGroup` associated with the `ServerChannel` assigns an `EventLoop` that is responsible for creating `Channels` for incoming connection requests. Once a connection has been accepted, the second `EventLoopGroup` assigns an `EventLoop` to its `Channel`.

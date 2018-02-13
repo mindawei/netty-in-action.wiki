@@ -10,19 +10,19 @@ This chapter covers
 ### Using OIO and NIO without Netty
 We’ll present blocking (OIO) and asynchronous (NIO) versions of the application that use only the JDK APIs. The next listing shows the blocking implementation. 
 
-![](/images/00012/01.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00012/01.png)
 
 The non-blocking version is shown in the following listing.
 
-![](/images/00012/02.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00012/02.png)
 
 ### Using OIO and NIO with Netty
 
-![](/images/00012/03.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00012/03.png)
 
 ### Non-blocking Netty version
 
-![](/images/00012/04.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00012/04.png)
 
 Because Netty exposes the same API for every transport implementation, whichever you choose, your code remains virtually unaffected. 
 
@@ -33,7 +33,7 @@ A `Channel` has a `ChannelPipeline` and a `ChannelConfig` assigned to it. The `C
 
 Since `Channels` are unique, declaring `Channel` as a subinterface of `java.lang.Comparable` is intended to guarantee ordering. Thus, the implementation of `compareTo()` in `AbstractChannel` throws an `Error` if two distinct `Channel` instances return the same hash code.
 
-![Figure 4.1 Channel interface hierarchy](/images/00012/05.png "Figure 4.1 Channel interface hierarchy")
+![Figure 4.1 Channel interface hierarchy](https://github.com/mindawei/netty-in-action/wiki/images/00012/05.png "Figure 4.1 Channel interface hierarchy")
 
 Typical uses for ChannelHandlers include:
 * Transforming data from one format to another
@@ -62,11 +62,11 @@ writeAndFlush | A convenience method for calling `write()` followed by `flush()`
 
 Consider the common task of writing data and flushing it to the remote peer. The following listing illustrates the use of `Channel.writeAndFlush()` for this purpose.
 
-![](/images/00012/06.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00012/06.png)
 
 Netty’s `Channel` implementations are __thread-safe__, so you can store a reference to a `Channel` and use it whenever you need to write something to the remote peer, even when many threads are in use. 
 
-![](/images/00012/07.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00012/07.png)
 
 ## Included transports
 
@@ -100,7 +100,7 @@ OP_WRITE | Requests notification when it is possible to write more data to the C
 
 These internal details of NIO are hidden by the user-level API common to all of Netty’s transport implementations. Figure 4.2 shows the process flow.
  
-![Figure 4.2 Selecting and processing state changes](/images/00012/08.png "Figure 4.2 Selecting and processing state changes")
+![Figure 4.2 Selecting and processing state changes](https://github.com/mindawei/netty-in-action/wiki/images/00012/08.png "Figure 4.2 Selecting and processing state changes")
 
 >__Zero-copy__
 Zero-copy is a feature currently available only with NIO and Epoll transport. It allows you to quickly and efficiently move data from a file system to the network without copying from kernel space to user space, which can significantly improve performance in protocols such as FTP or HTTP. This feature is not supported by all OSes. Specifically it is not usable with file systems that implement data encryption or compression—only the raw content of a file can be transferred. Conversely, transferring files that have already been encrypted isn’t a problem.
@@ -112,7 +112,7 @@ The semantics of this transport are identical to those shown in figure 4.2, and 
 
 ### OIO — old blocking I/O
 
-![Figure 4.3 OIO processing logic](/images/00012/09.png "Figure 4.3 OIO processing logic")
+![Figure 4.3 OIO processing logic](https://github.com/mindawei/netty-in-action/wiki/images/00012/09.png "Figure 4.3 OIO processing logic")
 
 You may wonder how Netty can support NIO with the same API used for asynchronous transports. The answer is that Netty makes use of the `SO_TIMEOUT Socket` flag, which specifies the maximum number of milliseconds to wait for an I/O operation to complete. If the operation fails to complete within the specified interval, a `SocketTimeoutException` is thrown. Netty catches this exception and continues the processing loop.
 

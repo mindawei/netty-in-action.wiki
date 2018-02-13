@@ -13,10 +13,10 @@ But Netty is ultimately a _framework_, and its architectural approach and design
 ## Networking in Java
 
 Network code in Java is like this:
-![](/images/00009/NetworkingInJava.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00009/NetworkingInJava.png)
 
 And the deal model behind the code is:
-![Multiple connections using blocking I/O](/images/00009/01.png "Multiple connections using blocking I/O")
+![Multiple connections using blocking I/O](https://github.com/mindawei/netty-in-action/wiki/images/00009/01.png "Multiple connections using blocking I/O")
 
 The shortcomings of the model are:
 * Waste of resources. At any point many threads could be dormant,waiting for input or output. 
@@ -36,7 +36,7 @@ NIO was originally an acronym for New Input/Output, but the Java API has been ar
 ### Selectors
 The class `java.nio.channels.Selector` is the linchpin of Java's non-blocking I/O implementation. It uses the __event notification API__ to indicate which, among a set of non-blocking sockets, are ready for I/O. A single thread, as shown in figure, can handle multiple concurrent connections.
 
-![Non-blocking I/O using Selector](/images/00009/02.png "Non-blocking I/O using Selector")
+![Non-blocking I/O using Selector](https://github.com/mindawei/netty-in-action/wiki/images/00009/02.png "Non-blocking I/O using Selector")
 
 This model provides much better resource management than the blocking I/O model:
 * Many connections can be handled with fewer threads, and thus with far less overhead due to memory management and context-switching.
@@ -86,7 +86,7 @@ A callback is simply a method, a reference to which has been provided to another
 
 Netty uses callbacks internally when handling events; when a callback is triggered the event can be handled by an implementation of `interface ChannelHandler`. The next listing shows an example: when a new connection has been established the `ChannelHandler` callback `channelActive()`will be called and will print a message.
 
-![](/images/00009/03.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00009/03.png)
 
 ### Futures
 A `Future` provides another way to notify an application when an operation has completed. 
@@ -99,11 +99,11 @@ Each of Netty’s outbound I/O operations returns a `ChannelFuture`; that is, no
 
 Listing 1.3 shows that a ChannelFuture is returned as part of an I/O operation.Here, connect() will return directly without blocking and the call will complete in the background. 
 
-![](/images/00009/04.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00009/04.png)
 
 Listing 1.4 shows how to utilize the ChannelFutureListener. 
 
-![](/images/00009/05.jpg)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00009/05.jpg)
 
 A `ChannelFutureListener` is a more elaborate version of a callback. In fact, callbacks and Futures are complementary mechanisms; in combination they make up one of the key building blocks of Netty itself.
 
@@ -124,7 +124,7 @@ An outbound event is the result of an operation that will trigger an action in t
 * Opening or closing a connection to a remote peer
 * Writing or flushing data to a socket
 
-![Inbound and outbound events flowing through a chain of ChannelHandlers](/images/00009/06.png "Inbound and outbound events flowing through a chain of ChannelHandlers")
+![Inbound and outbound events flowing through a chain of ChannelHandlers](https://github.com/mindawei/netty-in-action/wiki/images/00009/06.png "Inbound and outbound events flowing through a chain of ChannelHandlers")
 
 For now you can think of each handler instance as a kind of callback to be executed in response to a specific event.
 

@@ -28,12 +28,12 @@ These are some of the advantages of the `ByteBuf` API:
 
 Figure 5.1 shows the layout and state of an empty `ByteBuf`.
 
-![Figure 5.1 A 16-byte ByteBuf with its indices set to 0](/images/00013/01.png "Figure 5.1 A 16-byte ByteBuf with its indices set to 0")
+![Figure 5.1 A 16-byte ByteBuf with its indices set to 0](https://github.com/mindawei/netty-in-action/wiki/images/00013/01.png "Figure 5.1 A 16-byte ByteBuf with its indices set to 0")
 
 ### ByteBuf usage patterns
 #### HEAP BUFFERS
 The most frequently used `ByteBuf` pattern stores the data in the heap space of the JVM. Referred to as a _backing array_, this pattern provides fast allocation and deallocation in situations where pooling isn’t in use. 
-![](/images/00013/02.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/02.png)
 
 __NOTE__ Attempting to access a backing array when `hasArray()` returns `false` will trigger an `UnsupportedOperationException`. This pattern is similar to uses of the JDK’s `ByteBuffer`.
 
@@ -43,7 +43,7 @@ _Direct buffer_ is another `ByteBuf` pattern. The `ByteBuffer` class that was in
 The Javadoc for `ByteBuffer` states explicitly, “The contents of direct buffers will reside outside of the normal garbage-collected heap.” This explains why direct buffers are ideal for network data transfer. If your data were contained in a heap-allocated buffer, the JVM would, in fact, copy your buffer to a direct buffer internally before sending it through the socket.
 
 The primary disadvantage of direct buffers is that they’re somewhat more expensive to allocate and release than are heap-based buffers. 
-![](/images/00013/03.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/03.png)
 
 #### COMPOSITE BUFFERS
 _Composite buffer_ presents an aggregated view of multiple `ByteBufs`. Here you can add and delete `ByteBuf` instances as needed, a feature entirely absent from the JDK’s `ByteBuffer` implementation.
@@ -52,43 +52,43 @@ __WARNING__ The `ByteBuf` instances in a `CompositeByteBuf` may include both dir
 
 `CompositeByteBuf` eliminates unnecessary copying while exposing the common `ByteBuf` API. Figure 5.2 shows the resulting message layout.
 
-![Figure 5.2 CompositeByteBuf holding a header and body](/images/00013/04.png "Figure 5.2 CompositeByteBuf holding a header and body")
+![Figure 5.2 CompositeByteBuf holding a header and body](https://github.com/mindawei/netty-in-action/wiki/images/00013/04.png "Figure 5.2 CompositeByteBuf holding a header and body")
 
 The following listing shows how this requirement would be implemented using the JDK’s `ByteBuffer`.
-![](/images/00013/05.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/05.png)
 
 The next listing shows a version using `CompositeByteBuf`.
-![](/images/00013/06.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/06.png)
 
 `CompositeByteBuf` may not allow access to a backing array, so accessing the data in a `CompositeByteBuf` resembles the direct buffer pattern, as shown next.
-![](/images/00013/07.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/07.png)
 
 Note that Netty optimizes socket I/O operations that employ `CompositeByteBuf`, eliminating whenever possible the performance and memory usage penalties that are incurred with the JDK’s buffer implementation.
 
 ## Byte-level operations
 ### Random access indexing
 The next listing shows that the encapsulation of storage mechanisms makes it very simple to iterate over the contents of a `ByteBuf`.
-![](/images/00013/08.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/08.png)
 
 Note that accessing the data using one of the methods that takes an index argument doesn’t alter the value of either `readerIndex` or `writerIndex`. Either can be moved manually if necessary by calling `readerIndex(index)` or `writerIndex(index)`.
 
 ### Sequential access indexing
 While `ByteBuf` has both reader and writer indices, the JDK’s `ByteBuffer` has only one, which is why you have to call `flip()` to switch between read and write modes. Figure 5.3 shows how a `ByteBuf` is partitioned by its two indices into three areas.
-![Figure 5.3 ByteBuf internal segmentation](/images/00013/09.png "Figure 5.3 ByteBuf internal segmentation")
+![Figure 5.3 ByteBuf internal segmentation](https://github.com/mindawei/netty-in-action/wiki/images/00013/09.png "Figure 5.3 ByteBuf internal segmentation")
 
 ### Discardable bytes
 Figure 5.4 shows the result of calling `discardReadBytes()` on the buffer shown in figure 5.3. You can see that the space in the discardable bytes segment has become available for writing. Note that there’s no guarantee about the contents of the writable segment after `discardReadBytes()` has been called.
-![Figure 5.4 ByteBuf after discarding read bytes](/images/00013/10.png "Figure 5.4 ByteBuf after discarding read bytes")
+![Figure 5.4 ByteBuf after discarding read bytes](https://github.com/mindawei/netty-in-action/wiki/images/00013/10.png "Figure 5.4 ByteBuf after discarding read bytes")
 
 While you may be tempted to call `discardReadBytes()` frequently to maximize the writable segment, please be aware that this will most likely cause memory copying because the readable bytes (marked CONTENT in the figures) have to be moved to the start of the buffer.
 
 ### Readable bytes
 This listing shows how to read all readable bytes.
-![](/images/00013/11.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/11.png)
 
 ### Writable bytes
 The following listing is an example that fills the buffer with random integer values until it runs out of space.
-![](/images/00013/12.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/12.png)
 
 ### Index management
 You can set and reposition the `ByteBuf` readerIndex and writerIndex by calling `markReaderIndex()`, `markWriterIndex()`, `resetReaderIndex()`, and `resetWriterIndex()`. 
@@ -96,13 +96,13 @@ You can set and reposition the `ByteBuf` readerIndex and writerIndex by calling 
 You can also move the indices to specified positions by calling `readerIndex(int)` or `writerIndex(int)`.
 
 Figure 5.6 shows the `ByteBuf` after `clear()` is called (Before is Figure 5.3).
-![Figure 5.6 After clear() is called](/images/00013/13.png "Figure 5.6 After clear() is called")
+![Figure 5.6 After clear() is called](https://github.com/mindawei/netty-in-action/wiki/images/00013/13.png "Figure 5.6 After clear() is called")
 
 ### Search operations
 There are several ways to determine the index of a specified value in a `ByteBuf`. The simplest of these uses the `indexOf()` methods. 
 
 This listing shows an example of searching for a carriage return character (\r).
-![](/images/00013/14.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/14.png)
 
 ### Derived buffers
 A _derived buffer_ provides a view of a `ByteBuf` that represents its contents in a specialized way. Such views are created by the following methods:
@@ -118,37 +118,37 @@ Each returns a new `ByteBuf` instance with its own reader, writer, and marker in
 > __BYTEBUF COPYING__ If you need a true copy of an existing buffer, use `copy()` or `copy(int,int)`. Unlike a derived buffer, the `ByteBuf` returned by this call has an independent copy of the data.
 
 The next listing shows how to work with a `ByteBuf` segment using `slice (int, int)`.
-![](/images/00013/15.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/15.png)
 
 Now let’s see how a copy of a `ByteBuf` segment differs from a slice.
-![](/images/00013/16.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/16.png)
 
 ### Read/write operations
 The following table lists the most frequently used `get()` methods. 
-![](/images/00013/17.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/17.png)
 
 The following table lists the most frequently used `set()` methods.
-![](/images/00013/18.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/18.png)
 
 The following listing illustrates the use of `get()` and `set()` methods, showing that they don’t alter the read and write indices.
-![](/images/00013/19.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/19.png)
 
 The following table lists the most frequently used `read()` methods.
-![](/images/00013/20.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/20.png)
 
 The following table lists the most frequently used `write()` methods.
-![](/images/00013/21.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/21.png)
 
 Listing 5.13 shows these methods in use.
-![](/images/00013/22.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/22.png)
 
 ### More operations
 Table 5.5 lists additional useful operations provided by `ByteBuf`.
-![](/images/00013/23.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/23.png)
 
 ## Interface ByteBufHolder
 `ByteBufHolder` has just a handful of methods for access to the underlying data and reference counting. Table 5.6 lists them (leaving aside those it inherits from `ReferenceCounted`).
-![](/images/00013/24.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/24.png)
 
 `ByteBufHolder` is a good choice if you want to implement a message object that stores its payload in a `ByteBuf`.
 
@@ -157,16 +157,16 @@ Table 5.5 lists additional useful operations provided by `ByteBuf`.
 To reduce the overhead of allocating and deallocating memory, Netty implements pooling with the `interface ByteBufAllocator`.
 
 Table 5.7 lists the operations provided by `ByteBufAllocator`.
-![](/images/00013/25.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/25.png)
 
 You can obtain a reference to a `ByteBufAllocator` either from a `Channel` (each of which can have a distinct instance) or through the `ChannelHandlerContext` that is bound to a `ChannelHandler`. 
-![](/images/00013/26.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/26.png)
 
 Netty provides two implementations of ByteBufAllocator: `PooledByteBufAllocator` and `UnpooledByteBufAllocator`. The former pools `ByteBuf` instances to improve performance and minimize memory fragmentation. This implementation uses an efficient approach to memory allocation known as __jemalloc__ that has been adopted by a number of modern OSes. 
 
 ### Unpooled buffers
 Netty provides a utility class called `Unpooled`, which provides static helper methods to create unpooled `ByteBuf` instances. The following table lists the most important of these methods.
-![](/images/00013/27.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/27.png)
 
 ### Class ByteBufUtil
 `ByteBufUtil` provides static helper methods for manipulating a `ByteBuf`.
@@ -177,7 +177,7 @@ Netty provides a utility class called `Unpooled`, which provides static helper m
 _Reference counting_ is a technique for optimizing memory use and performance by releasing the resources held by an object when it is no longer referenced by other objects. Netty introduced reference counting in version 4 for `ByteBuf` and `ByteBufHolder`, both of which implement `interface ReferenceCounted`. 
 
 _Reference counting_ is essential to pooling implementations, such as `PooledByteBufAllocator`, which reduces the overhead of memory allocation. Examples are shown in the next two listings.
-![](/images/00013/28.png)
+![](https://github.com/mindawei/netty-in-action/wiki/images/00013/28.png)
 
 Trying to access a reference-counted object that’s been released will result in an `IllegalReferenceCountException`.
 
