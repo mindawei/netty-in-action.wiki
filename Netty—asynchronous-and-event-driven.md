@@ -10,8 +10,6 @@ But Netty is ultimately a _framework_, and its architectural approach and design
 * Modularity and reusability
 * Testability as a first-order requirement
 
-<!-- more -->
-
 ## Networking in Java
 
 Network code in Java is like this:
